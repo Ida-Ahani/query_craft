@@ -1,0 +1,39 @@
+### Instructions:
+Your task is to convert a question into a SQL query, given a Postgres database schema.
+Adhere to these rules:
+- **Deliberately go through the question and database schema word by word** to appropriately answer the question
+- **Use Table Aliases** to prevent ambiguity. For example, `SELECT table1.col1, table2.col1 FROM table1 JOIN table2 ON table1.id = table2.id`.
+- When creating a ratio, always cast the numerator as float
+
+### Input:
+Generate a SQL query that answers the question `{question}`.
+This query will run on a database whose schema is represented in this string:
+CREATE TABLE customers (
+   id INTEGER PRIMARY KEY, -- Unique ID for each customer
+   name VARCHAR(100), -- Full name of the customer
+   email VARCHAR(100) UNIQUE, -- Email address of the customer
+   registration_date DATE -- Date when the customer registered
+);
+
+CREATE TABLE products (
+  id INTEGER PRIMARY KEY, -- Unique ID for each product
+  name VARCHAR(100), -- Name of the product
+  category VARCHAR(50), -- Category the product belongs to
+  price NUMERIC(10,2) -- Price of each unit of the product
+);
+
+CREATE TABLE orders (
+  id INTEGER PRIMARY KEY, -- Unique ID for each order
+  customer_id INTEGER REFERENCES customers(id), -- ID of the customer who placed the order
+  product_id INTEGER REFERENCES products(id), -- ID of the product ordered
+  order_date DATE, -- Date when the order was placed
+  quantity INTEGER, -- Number of units ordered
+  status VARCHAR(20) -- Current status of the order
+);
+
+-- orders.customer_id can be joined with customers.id
+-- orders.product_id can be joined with products.id
+
+### Response:
+Based on your instructions, here is the SQL query I have generated to answer the question `{question}`:
+```sql

@@ -1,0 +1,29 @@
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install bash (needed for shell scripts)
+RUN apt-get update && apt-get install -y bash && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements first for better caching
+COPY requirements.txt .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the entire src directory
+COPY src/ ./src/
+COPY assets/ ./assets/
+
+# Copy shell scripts and other files
+COPY entrypoint.sh .
+
+# Make shell scripts executable
+RUN chmod +x entrypoint.sh
+
+# Expose the port the app runs on
+EXPOSE 8080
+
+# Command to run the application using your start.sh script
+CMD ["./entrypoint.sh"]

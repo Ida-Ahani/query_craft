@@ -1,0 +1,7 @@
+__pycache__/
+venv/
+misc_codes/
+ollama_data/
+pgdata/
+.env
+

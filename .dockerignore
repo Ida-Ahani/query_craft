@@ -1,0 +1,50 @@
+# Docker ignore file
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git/
+.gitignore
+README.md
+.env
+.venv
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Docker files
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Data directories
+ollama_data/
+pgdata/
+
+# Test files
+test_*.py
+test_*.sh
+*.test.*
+
+# Documentation
+*.md
+info.md
+FRONTEND_README.md
+
+# Examples
+examples/
+graph_visualization.*

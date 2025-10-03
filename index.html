@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Query Craft - Natural Language to SQL</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <i class="fas fa-database"></i>
+                    Query Craft
+                </h1>
+                <p class="subtitle">Transform natural language into SQL queries</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="query-section">
+                <div class="input-group">
+                    <label for="query-input" class="input-label">
+                        <i class="fas fa-comment-dots"></i>
+                        Enter your natural language query
+                    </label>
+                    <textarea id="query-input" class="query-input"
+                        placeholder="e.g., Show me all users who registered in the last month" rows="3"></textarea>
+                </div>
+
+                <button id="submit-btn" class="submit-btn">
+                    <i class="fas fa-play"></i>
+                    Generate SQL Query
+                </button>
+            </div>
+
+            <div class="results-section" id="results-section" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h3>
+                            <i class="fas fa-code"></i>
+                            Generated SQL Query
+                        </h3>
+                        <button id="copy-sql-btn" class="copy-btn" title="Copy SQL">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <pre id="sql-output" class="sql-output"></pre>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-header">
+                        <h3>
+                            <i class="fas fa-check-circle"></i>
+                            Validation Status
+                        </h3>
+                        <span id="validation-status" class="status-badge"></span>
+                    </div>
+                    <p id="validation-message" class="validation-message"></p>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-header">
+                        <h3>
+                            <i class="fas fa-table"></i>
+                            Query Results
+                        </h3>
+                    </div>
+                    <div id="results-output" class="results-output"></div>
+                </div>
+            </div>
+
+            <div class="loading-section" id="loading-section" style="display: none;">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Processing your query...</p>
+                </div>
+            </div>
+
+            <div class="error-section" id="error-section" style="display: none;">
+                <div class="error-card">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Error</h3>
+                    <p id="error-message"></p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Query Craft. Powered by AI.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
